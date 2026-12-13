@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
-<head><title>Blood Donor Network — District-Matched Blood Coordination</title></head>
+<head><title>Blood Donor Network | District-Matched Blood Coordination</title></head>
 <body>
 <section>
 
@@ -10,7 +10,7 @@
             Connect urgent hospital needs with eligible donors.
         </h1>
         <p class="hero-sub">
-            A calm, reliable registry linking hospitals with verified local donors — filtered by blood-group compatibility, same-district proximity, and the 90-day recovery rule.
+            A calm, reliable registry linking hospitals with verified local donors, filtered by blood-group compatibility, same-district proximity, and the 90-day recovery rule.
         </p>
         <div class="hero-actions">
             <a class="btn btn-primary" th:href="@{/register/donor}">Register as donor</a>
@@ -35,7 +35,7 @@
             <span class="eyebrow">For Hospitals</span>
             <h2 class="display-sm" style="margin-top: 10px;">Reach verified matches immediately</h2>
             <p style="margin-top: 12px;">
-                Post a blood request with urgency and unit count. Instantly view exact matches, compatible donors, and responders — complete with direct contact numbers.
+                Post a blood request with urgency and unit count. Instantly view exact matches, compatible donors, and responders with direct contact numbers.
             </p>
             <div style="margin-top: 20px;">
                 <a class="btn btn-secondary" th:href="@{/register/hospital}">Create hospital account</a>
@@ -81,39 +81,64 @@
             <div class="section-head" style="margin-bottom: 20px;">
                 <div>
                     <span class="eyebrow">Quick reference</span>
-                    <h2 class="display-sm" style="margin-top: 8px;">Blood-group compatibility at a glance</h2>
+                    <h2 class="display-sm" style="margin-top: 8px;">Blood-group compatibility chart</h2>
                 </div>
                 <span class="pill pill-neutral mono">90-day minimum interval</span>
             </div>
-            <div class="compat-grid">
-                <div class="compat-cell">
-                    <div class="compat-group">O−</div>
-                    <div class="compat-desc">Universal red-cell donor. Can give to any blood group.</div>
-                </div>
-                <div class="compat-cell">
-                    <div class="compat-group">O+</div>
-                    <div class="compat-desc">Gives to O+, A+, B+, and AB+ recipients.</div>
-                </div>
-                <div class="compat-cell">
-                    <div class="compat-group">A− / A+</div>
-                    <div class="compat-desc">A− gives to A± and AB±; A+ gives to A+ and AB+.</div>
-                </div>
-                <div class="compat-cell">
-                    <div class="compat-group">B− / B+</div>
-                    <div class="compat-desc">B− gives to B± and AB±; B+ gives to B+ and AB+.</div>
-                </div>
-                <div class="compat-cell">
-                    <div class="compat-group">AB−</div>
-                    <div class="compat-desc">Gives to AB− and AB+. Receives from all Rh− groups.</div>
-                </div>
-                <div class="compat-cell">
-                    <div class="compat-group">AB+</div>
-                    <div class="compat-desc">Universal recipient. Gives to AB+ recipients.</div>
-                </div>
-                <div class="compat-cell" style="grid-column: span 2;">
-                    <div class="compat-group" style="color: var(--ink);">Availability toggle</div>
-                    <div class="compat-desc">Even when eligible by date, donors can pause requests anytime from their dashboard with a single toggle.</div>
-                </div>
+            <div class="compat-matrix-wrap">
+                <table class="compat-matrix" aria-label="Blood group compatibility chart">
+                    <thead>
+                        <tr>
+                            <th colspan="2" rowspan="2" style="background: var(--canvas-soft);"></th>
+                            <th colspan="8" class="matrix-banner">Donor's blood type</th>
+                        </tr>
+                        <tr>
+                            <th class="col-group">O-</th>
+                            <th class="col-group">O+</th>
+                            <th class="col-group">B-</th>
+                            <th class="col-group">B+</th>
+                            <th class="col-group">A-</th>
+                            <th class="col-group">A+</th>
+                            <th class="col-group">AB-</th>
+                            <th class="col-group">AB+</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th rowspan="8" class="matrix-axis-y">Recipient's blood type</th>
+                            <th class="row-group">AB+</th>
+                            <td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">AB-</th>
+                            <td><span class="tick">✓</span></td><td></td><td><span class="tick">✓</span></td><td></td><td><span class="tick">✓</span></td><td></td><td><span class="tick">✓</span></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">A+</th>
+                            <td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td></td><td></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">A-</th>
+                            <td><span class="tick">✓</span></td><td></td><td></td><td></td><td><span class="tick">✓</span></td><td></td><td></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">B+</th>
+                            <td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">B-</th>
+                            <td><span class="tick">✓</span></td><td></td><td><span class="tick">✓</span></td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">O+</th>
+                            <td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                        <tr>
+                            <th class="row-group">O-</th>
+                            <td><span class="tick">✓</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

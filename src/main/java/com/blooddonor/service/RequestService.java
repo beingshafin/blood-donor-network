@@ -51,13 +51,23 @@ public class RequestService {
         return request;
     }
 
-    /** Open requests in the donor's district that this donor's blood can serve. */
+    /** Open requests in the donor's district, optionally including incompatible blood groups. */
     @Transactional(readOnly = true)
-    public List<BloodRequest> openRequestsFor(Donor donor) {
-        return requests.findByDistrictAndStatusOrderByNeededByAsc(donor.getDistrict(), RequestStatus.OPEN)
-                .stream()
+    public List<BloodRequest> openRequestsFor(Donor donor, boolean includeIncompatible) {
+        List<BloodRequest> inDistrict = requests.findByDistrictAndStatusOrderByNeededByAsc(
+                donor.getDistrict(), RequestStatus.OPEN);
+        if (includeIncompatible) {
+            return inDistrict;
+        }
+        return inDistrict.stream()
                 .filter(r -> BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .toList();
+    }
+
+    /** IDs of requests this donor has already marked for donation. */
+    @Transactional(readOnly = true)
+    public java.util.Set<Long> respondedRequestIds(Donor donor) {
+        return new java.util.HashSet<>(responses.findRequestIdsByDonor(donor));
     }
 
     /** Donor clicks "I can donate". Returns false if they had already responded. */
@@ -79,7 +89,10 @@ public class RequestService {
                     ? "You must wait " + donor.daysUntilEligible() + " more day(s) before donating again."
                     : "You are marked as unavailable. Turn availability on first.");
         }
-        if (responses.existsByRequestAndDonor(request, donor)) return false;
+        if (responses.existsByRequestAndDonor(request, donor)) {
+            responses.deleteByRequestAndDonor(request, donor);
+            return false;
+        }
         responses.save(new RequestResponse(request, donor));
         return true;
     }

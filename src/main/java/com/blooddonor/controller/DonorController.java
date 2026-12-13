@@ -31,29 +31,42 @@ public class DonorController {
     }
 
     @GetMapping("/dashboard")
-    public String dashboard(Authentication auth, Model model) {
+    public String dashboard(@RequestParam(defaultValue = "false") boolean showIncompatible,
+                            Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
+        var donationList = donations.findByDonorOrderByDonationDateDesc(donor);
         model.addAttribute("donor", donor);
-        model.addAttribute("openRequests", requestService.openRequestsFor(donor));
+        model.addAttribute("showIncompatible", showIncompatible);
+        model.addAttribute("openRequests", requestService.openRequestsFor(donor, showIncompatible));
+        model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
+        model.addAttribute("totalDonations", donationList.size());
         return "donor/dashboard";
     }
 
     @GetMapping("/requests")
-    public String requests(Authentication auth, Model model) {
+    public String requests(@RequestParam(defaultValue = "false") boolean showIncompatible,
+                           Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
         model.addAttribute("donor", donor);
-        model.addAttribute("openRequests", requestService.openRequestsFor(donor));
+        model.addAttribute("showIncompatible", showIncompatible);
+        model.addAttribute("openRequests", requestService.openRequestsFor(donor, showIncompatible));
+        model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
         return "donor/requests";
     }
 
     @PostMapping("/requests/{id}/respond")
-    public String respond(@PathVariable Long id, Authentication auth, RedirectAttributes flash) {
+    public String respond(@PathVariable Long id,
+                          @RequestParam(defaultValue = "false") boolean showIncompatible,
+                          @RequestHeader(value = "Referer", required = false) String referer,
+                          Authentication auth, RedirectAttributes flash) {
         Donor donor = currentUser.currentDonor(auth);
-        boolean created = requestService.respond(donor, id);
-        flash.addFlashAttribute("success", created
-                ? "Thank you! The hospital can now see your response and phone number."
-                : "You have already responded to this request.");
-        return "redirect:/donor/requests";
+        boolean marked = requestService.respond(donor, id);
+        flash.addFlashAttribute("success", marked
+                ? "Marked for donation. The hospital can now see your response and phone number."
+                : "Removed your donation mark for this request.");
+        String target = (referer != null && referer.contains("/donor/dashboard"))
+                ? "/donor/dashboard" : "/donor/requests";
+        return "redirect:" + target + (showIncompatible ? "?showIncompatible=true" : "");
     }
 
     @GetMapping("/profile")

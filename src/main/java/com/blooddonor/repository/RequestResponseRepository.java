@@ -13,4 +13,9 @@ public interface RequestResponseRepository extends JpaRepository<RequestResponse
     List<RequestResponse> findByRequestOrderByRespondedAtAsc(@Param("request") BloodRequest request);
 
     boolean existsByRequestAndDonor(BloodRequest request, Donor donor);
+
+    void deleteByRequestAndDonor(BloodRequest request, Donor donor);
+
+    @Query("SELECT resp.request.id FROM RequestResponse resp WHERE resp.donor = :donor")
+    List<Long> findRequestIdsByDonor(@Param("donor") Donor donor);
 }
