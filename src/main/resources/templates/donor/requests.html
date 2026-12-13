@@ -45,7 +45,7 @@
                 <tbody>
                     <tr th:each="r : ${openRequests}"
                         th:with="isExact=${r.bloodGroup == donor.bloodGroup},
-                                 isCompat=${T(com.blooddonor.service.BloodCompatibility).canDonate(donor.bloodGroup, r.bloodGroup)},
+                                 isCompat=${compatibleIds.contains(r.id)},
                                  isMarked=${respondedIds.contains(r.id)}">
                         <td class="td-strong" th:text="${r.hospital.hospitalName}"></td>
                         <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>

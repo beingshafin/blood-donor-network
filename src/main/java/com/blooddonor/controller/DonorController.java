@@ -35,9 +35,15 @@ public class DonorController {
                             Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
         var donationList = donations.findByDonorOrderByDonationDateDesc(donor);
+        var openRequests = requestService.openRequestsFor(donor, showIncompatible);
+        var compatibleIds = openRequests.stream()
+                .filter(r -> com.blooddonor.service.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
+                .map(BloodRequest::getId)
+                .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
         model.addAttribute("showIncompatible", showIncompatible);
-        model.addAttribute("openRequests", requestService.openRequestsFor(donor, showIncompatible));
+        model.addAttribute("openRequests", openRequests);
+        model.addAttribute("compatibleIds", compatibleIds);
         model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
         model.addAttribute("totalDonations", donationList.size());
         return "donor/dashboard";
@@ -47,9 +53,15 @@ public class DonorController {
     public String requests(@RequestParam(defaultValue = "false") boolean showIncompatible,
                            Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
+        var openRequests = requestService.openRequestsFor(donor, showIncompatible);
+        var compatibleIds = openRequests.stream()
+                .filter(r -> com.blooddonor.service.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
+                .map(BloodRequest::getId)
+                .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
         model.addAttribute("showIncompatible", showIncompatible);
-        model.addAttribute("openRequests", requestService.openRequestsFor(donor, showIncompatible));
+        model.addAttribute("openRequests", openRequests);
+        model.addAttribute("compatibleIds", compatibleIds);
         model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
         return "donor/requests";
     }
