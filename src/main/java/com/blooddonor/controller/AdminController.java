@@ -7,6 +7,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * Handles all pages and actions for a logged-in Admin under "/admin".
+ */
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -14,6 +17,7 @@ public class AdminController {
     private final AdminService admin;
     public AdminController(AdminService admin) { this.admin = admin; }
 
+    // Shows system statistics, donor counts per blood group, and the hospital verification list
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
         model.addAttribute("hospitals", admin.allHospitals());
@@ -23,6 +27,7 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    // Verifies or unverifies a hospital so it can (or cannot) post blood requests
     @PostMapping("/hospitals/{id}/toggle-verified")
     public String toggleVerified(@PathVariable Long id, RedirectAttributes flash) {
         Hospital hospital = admin.toggleVerified(id);
@@ -31,12 +36,14 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
+    // Lists all registered users (donors, hospitals, admins)
     @GetMapping("/users")
     public String users(Model model) {
         model.addAttribute("users", admin.allUsers());
         return "admin/users";
     }
 
+    // Lists all blood requests across all hospitals
     @GetMapping("/requests")
     public String requests(Model model) {
         model.addAttribute("requests", admin.allRequests());

@@ -12,6 +12,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * Handles new user registration for both Donors and Hospitals under "/register".
+ */
 @Controller
 @RequestMapping("/register")
 public class AuthController {
@@ -19,6 +22,7 @@ public class AuthController {
     private final RegistrationService registration;
     public AuthController(RegistrationService registration) { this.registration = registration; }
 
+    // Opens the empty donor registration form with blood groups and districts dropdowns
     @GetMapping("/donor")
     public String donorForm(Model model) {
         model.addAttribute("form", new DonorRegistrationForm());
@@ -27,6 +31,7 @@ public class AuthController {
         return "register-donor";
     }
 
+    // Validates donor form input, checks duplicate email, saves donor, and redirects to login
     @PostMapping("/donor")
     public String registerDonor(@Valid @ModelAttribute("form") DonorRegistrationForm form,
                                 BindingResult result, Model model, RedirectAttributes flash) {
@@ -43,6 +48,7 @@ public class AuthController {
         return "redirect:/login";
     }
 
+    // Opens the empty hospital registration form with districts dropdown
     @GetMapping("/hospital")
     public String hospitalForm(Model model) {
         model.addAttribute("form", new HospitalRegistrationForm());
@@ -50,6 +56,7 @@ public class AuthController {
         return "register-hospital";
     }
 
+    // Validates hospital form input, checks duplicate email, saves hospital (unverified), and redirects to login
     @PostMapping("/hospital")
     public String registerHospital(@Valid @ModelAttribute("form") HospitalRegistrationForm form,
                                    BindingResult result, Model model, RedirectAttributes flash) {

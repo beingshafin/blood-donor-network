@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
+/**
+ * Handles all pages and actions for a logged-in Hospital under "/hospital".
+ */
 @Controller
 @RequestMapping("/hospital")
 public class HospitalController {
@@ -27,6 +30,7 @@ public class HospitalController {
         this.currentUser = currentUser; this.requestService = requestService; this.matching = matching;
     }
 
+    // Shows the hospital dashboard with verification status and all posted blood requests
     @GetMapping("/dashboard")
     public String dashboard(Authentication auth, Model model) {
         Hospital hospital = currentUser.currentHospital(auth);
@@ -35,6 +39,7 @@ public class HospitalController {
         return "hospital/dashboard";
     }
 
+    // Opens the form to post a new blood request
     @GetMapping("/requests/new")
     public String newRequest(Authentication auth, Model model) {
         Hospital hospital = currentUser.currentHospital(auth);
@@ -46,6 +51,7 @@ public class HospitalController {
         return "hospital/new-request";
     }
 
+    // Validates and saves a new blood request, then redirects to its match details page
     @PostMapping("/requests")
     public String createRequest(@Valid @ModelAttribute("form") BloodRequestForm form,
                                 BindingResult result, Authentication auth,
@@ -61,6 +67,7 @@ public class HospitalController {
         return "redirect:/hospital/requests/" + created.getId();
     }
 
+    // Shows exact matches, compatible donors, and donors who responded for a specific request
     @GetMapping("/requests/{id}")
     public String requestDetail(@PathVariable Long id, Authentication auth, Model model) {
         Hospital hospital = currentUser.currentHospital(auth);
@@ -74,6 +81,7 @@ public class HospitalController {
         return "hospital/request-detail";
     }
 
+    // Marks the request as FULFILLED and records donations for the selected donors
     @PostMapping("/requests/{id}/fulfil")
     public String fulfil(@PathVariable Long id,
                          @RequestParam(required = false) List<Long> donorIds,
@@ -84,6 +92,7 @@ public class HospitalController {
         return "redirect:/hospital/dashboard";
     }
 
+    // Cancels an open blood request
     @PostMapping("/requests/{id}/cancel")
     public String cancel(@PathVariable Long id, Authentication auth, RedirectAttributes flash) {
         Hospital hospital = currentUser.currentHospital(auth);

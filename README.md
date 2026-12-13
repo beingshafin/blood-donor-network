@@ -1,105 +1,124 @@
+<div align="center">
+
 # Blood Donor Network
 
-A Spring Boot web application that connects hospitals needing blood with eligible donors in the same district. Built as a university OOP course project.
+A Spring Boot web application connecting hospitals needing blood with eligible donors in the same district — matched by ABO/Rh compatibility and the 90-day donation rule.
 
-**Tech stack:** Java 17, Maven, Spring Boot 3.4.1, Spring Web, Spring Data JPA (Hibernate), Spring Security, Thymeleaf, Bean Validation, Bootstrap 5 (CDN). Passwords are hashed with BCrypt.
+![Java](https://img.shields.io/badge/Java-17-b91c1c?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.1-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-filess.io-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-UI-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Render-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-**Databases:** MySQL (primary, free hosting on filess.io) and PostgreSQL (secondary). Switching databases requires **only changing the Spring profile** — no code changes.
+[🚀 Quick Start](SETUP.md) •
+[🏗️ Architecture](#architecture--workflow-flowchart-mermaid) •
+[📁 Project Tree](#project-tree-view-with-member-ownership) •
+[👥 Team Roles](#team-role-division-5-members) •
+[📖 Viva Cheat Sheet](VIVA_CHEATSHEET.md)
 
-> **Windows Users:** See [WINDOWS_SETUP.md](WINDOWS_SETUP.md) for step-by-step Windows installation, dependencies, environment variables, and run/test commands.
+</div>
 
 ---
 
-## Project Tree View
+**Tech stack:** Java 17, Maven, Spring Boot 3.4.1, Spring Web, Spring Data JPA (Hibernate), Spring Security (BCrypt), Thymeleaf, Bean Validation, Custom CSS (Light/Dark mode).
+
+**Databases:** MySQL (primary, hosted on filess.io), PostgreSQL (secondary), and H2 (in-memory local preview). Switching databases requires **only changing the Spring profile** — see [SETUP.md](SETUP.md).
+
+---
+
+## Project Tree View (with Member Ownership)
 
 ```text
 blood-donor-network/
-├── .env.example
-├── .gitignore
-├── pom.xml
-├── README.md
-├── WINDOWS_SETUP.md
+├── .env.example                            # [Member 1] Template for DB environment variables
+├── .gitignore                              # Excludes target/, .env, and IDE files from Git
+├── Dockerfile                              # [Member 5] Multi-stage Docker build for Render
+├── pom.xml                                 # [Member 5] Maven dependencies & Java 17 config
+├── README.md                               # Project overview, architecture & team roles
+├── SETUP.md                                # [Member 5] Windows, filess.io & Render setup guide
+├── VIVA_CHEATSHEET.md                      # 5-page viva preparation guide
 └── src/
     ├── main/
     │   ├── java/com/blooddonor/
-    │   │   ├── BloodDonorApplication.java
-    │   │   ├── config/
-    │   │   │   ├── DataSeeder.java
-    │   │   │   └── SecurityConfig.java
-    │   │   ├── controller/
-    │   │   │   ├── AdminController.java
-    │   │   │   ├── AuthController.java
-    │   │   │   ├── DonorController.java
-    │   │   │   ├── GlobalModelAdvice.java
-    │   │   │   ├── HomeController.java
-    │   │   │   └── HospitalController.java
-    │   │   ├── dto/
-    │   │   │   ├── BloodRequestForm.java
-    │   │   │   ├── DonorProfileForm.java
-    │   │   │   ├── DonorRegistrationForm.java
-    │   │   │   └── HospitalRegistrationForm.java
-    │   │   ├── entity/
-    │   │   │   ├── Admin.java
-    │   │   │   ├── BloodGroup.java
-    │   │   │   ├── BloodRequest.java
-    │   │   │   ├── District.java
-    │   │   │   ├── Donation.java
-    │   │   │   ├── Donor.java
-    │   │   │   ├── Hospital.java
-    │   │   │   ├── RequestResponse.java
-    │   │   │   ├── RequestStatus.java
-    │   │   │   ├── Role.java
-    │   │   │   ├── Urgency.java
-    │   │   │   └── User.java
-    │   │   ├── exception/
-    │   │   │   ├── GlobalExceptionHandler.java
-    │   │   │   ├── NotEligibleException.java
-    │   │   │   └── ResourceNotFoundException.java
-    │   │   ├── repository/
-    │   │   │   ├── BloodRequestRepository.java
-    │   │   │   ├── DonationRepository.java
-    │   │   │   ├── DonorRepository.java
-    │   │   │   ├── HospitalRepository.java
-    │   │   │   ├── RequestResponseRepository.java
-    │   │   │   └── UserRepository.java
-    │   │   ├── service/
-    │   │   │   ├── AdminService.java
-    │   │   │   ├── CurrentUserService.java
-    │   │   │   ├── CustomUserDetailsService.java
-    │   │   │   ├── DonorMatchingService.java
-    │   │   │   ├── RegistrationService.java
-    │   │   │   └── RequestService.java
+    │   │   ├── BloodDonorApplication.java  # Main Spring Boot entry point
+    │   │   ├── config/                     # [Member 3] App security & startup seeding
+    │   │   │   ├── DataSeeder.java         # Seeds demo admin, hospitals, donors & requests
+    │   │   │   └── SecurityConfig.java     # BCrypt, login rules & role-based URL access
+    │   │   ├── controller/                 # [Member 4] HTTP request handlers (MVC)
+    │   │   │   ├── AdminController.java    # Admin dashboard, hospital verification & lists
+    │   │   │   ├── AuthController.java     # Donor & hospital registration endpoints
+    │   │   │   ├── DonorController.java    # Donor dashboard, requests, profile & history
+    │   │   │   ├── GlobalModelAdvice.java  # [Member 3] Injects currentEmail/Role into navbar
+    │   │   │   ├── HomeController.java     # Public homepage (/) and login (/login)
+    │   │   │   └── HospitalController.java # Hospital dashboard, new requests & fulfilment
+    │   │   ├── dto/                        # [Member 4] Validated form objects
+    │   │   │   ├── BloodRequestForm.java   # New blood request form + validation
+    │   │   │   ├── DonorProfileForm.java   # Donor profile edit form + validation
+    │   │   │   ├── DonorRegistrationForm.java    # Donor sign-up form
+    │   │   │   └── HospitalRegistrationForm.java # Hospital sign-up form
+    │   │   ├── entity/                     # [Member 1] JPA database tables & enums
+    │   │   │   ├── Admin.java              # Admin user entity (extends User)
+    │   │   │   ├── BloodGroup.java         # Enum: A+, A-, B+, B-, AB+, AB-, O+, O-
+    │   │   │   ├── BloodRequest.java       # Hospital blood request table
+    │   │   │   ├── District.java           # Enum: 64 districts of Bangladesh
+    │   │   │   ├── Donation.java           # Completed donation record table
+    │   │   │   ├── Donor.java              # Donor entity + 90-day eligibility methods
+    │   │   │   ├── Hospital.java           # Hospital entity + verified flag
+    │   │   │   ├── RequestResponse.java    # Donor "I can donate" response table
+    │   │   │   ├── RequestStatus.java      # Enum: OPEN, FULFILLED, CANCELLED
+    │   │   │   ├── Role.java               # Enum: DONOR, HOSPITAL, ADMIN
+    │   │   │   ├── Urgency.java            # Enum: CRITICAL, MEDIUM, LOW
+    │   │   │   └── User.java               # Abstract base entity (InheritanceType.JOINED)
+    │   │   ├── exception/                  # [Member 2] Custom error handling
+    │   │   │   ├── GlobalExceptionHandler.java   # Catches errors & shows error.html
+    │   │   │   ├── NotEligibleException.java     # Thrown when donor is ineligible
+    │   │   │   └── ResourceNotFoundException.java # Thrown when ID is not found
+    │   │   ├── repository/                 # [Member 1] Spring Data JPA DB queries
+    │   │   │   ├── BloodRequestRepository.java    # Queries for blood requests
+    │   │   │   ├── DonationRepository.java        # Queries for donation history
+    │   │   │   ├── DonorRepository.java           # Eligible donor matching query
+    │   │   │   ├── HospitalRepository.java        # Hospital lookup & sorting
+    │   │   │   ├── RequestResponseRepository.java # Donor response lookup & toggle
+    │   │   │   └── UserRepository.java            # User lookup by email
+    │   │   ├── service/                    # Business logic layer
+    │   │   │   ├── AdminService.java              # [Member 2] Verify hospitals & stats
+    │   │   │   ├── CurrentUserService.java        # [Member 3] Gets logged-in user/role
+    │   │   │   ├── CustomUserDetailsService.java  # [Member 3] Loads user for Spring Security
+    │   │   │   ├── DonorMatchingService.java      # [Member 2] Exact & compatible matching
+    │   │   │   ├── RegistrationService.java       # [Member 3] Registers & hashes passwords
+    │   │   │   └── RequestService.java            # [Member 2] Request lifecycle & fulfilment
     │   │   └── util/
-    │   │       └── BloodCompatibility.java
+    │   │       └── BloodCompatibility.java        # [Member 2] ABO/Rh compatibility matrix
     │   └── resources/
-    │       ├── application.properties
-    │       ├── application-local.properties
-    │       ├── application-mysql.properties
-    │       ├── application-postgres.properties
+    │       ├── application.properties             # [Member 1] Base config & active profile
+    │       ├── application-h2.properties          # [Member 1] In-memory H2 preview config
+    │       ├── application-local.properties       # [Member 1] Local MySQL config
+    │       ├── application-mysql.properties       # [Member 1] Remote MySQL (filess.io) config
+    │       ├── application-postgres.properties    # [Member 1] PostgreSQL config
     │       ├── static/css/
-    │       │   └── style.css
-    │       └── templates/
-    │           ├── error.html
-    │           ├── index.html
-    │           ├── layout.html
-    │           ├── login.html
-    │           ├── register-donor.html
-    │           ├── register-hospital.html
-    │           ├── admin/
-    │           │   ├── dashboard.html
-    │           │   ├── requests.html
-    │           │   └── users.html
-    │           ├── donor/
-    │           │   ├── dashboard.html
-    │           │   ├── history.html
-    │           │   ├── profile.html
-    │           │   └── requests.html
-    │           └── hospital/
-    │               ├── dashboard.html
-    │               ├── new-request.html
-    │               └── request-detail.html
+    │       │   └── style.css                      # [Member 5] Custom design system & dark mode
+    │       └── templates/                         # [Member 5] Thymeleaf HTML views
+    │           ├── error.html                     # Friendly error page
+    │           ├── index.html                     # Landing page + compatibility chart
+    │           ├── layout.html                    # Shared navbar, favicon, theme & footer
+    │           ├── login.html                     # Sign-in page
+    │           ├── register-donor.html            # Donor registration page
+    │           ├── register-hospital.html         # Hospital registration page
+    │           ├── admin/                         # Admin portal pages
+    │           │   ├── dashboard.html             # Stats & hospital verification
+    │           │   ├── requests.html              # All blood requests
+    │           │   └── users.html                 # All registered users
+    │           ├── donor/                         # Donor portal pages
+    │           │   ├── dashboard.html             # Summary, eligibility & open requests
+    │           │   ├── history.html               # Past donations
+    │           │   ├── profile.html               # Edit donor profile
+    │           │   └── requests.html              # District requests (+ incompatible toggle)
+    │           └── hospital/                      # Hospital portal pages
+    │               ├── dashboard.html             # Hospital requests list
+    │               ├── new-request.html           # Post a new blood request
+    │               └── request-detail.html        # Matched & responded donors
     └── test/java/com/blooddonor/
-        └── BloodCompatibilityTest.java
+        └── BloodCompatibilityTest.java            # [Member 2] Unit tests for ABO/Rh rules
 ```
 
 ---
@@ -108,30 +127,29 @@ blood-donor-network/
 
 ```mermaid
 flowchart TD
-    A[User / Browser] -->|HTTP Request| B[Spring Security Filter Chain]
-    B -->|Unauthenticated| C[Home / Login / Register Pages]
-    B -->|Authenticated| D{Role-Based Dashboard}
+    A["User / Browser (Thymeleaf UI + Dark Mode) — Member 5"] -->|HTTP Request| B["Spring Security Filter Chain (BCrypt + Roles) — Member 3"]
+    B -->|Unauthenticated| C["Home / Login / Register Pages — Member 4"]
+    B -->|Authenticated| D{"Role-Based Dashboard"}
 
-    D -->|ROLE_DONOR| E[DonorController]
-    D -->|ROLE_HOSPITAL| F[HospitalController]
-    D -->|ROLE_ADMIN| G[AdminController]
+    D -->|ROLE_DONOR| E["DonorController — Member 4"]
+    D -->|ROLE_HOSPITAL| F["HospitalController — Member 4"]
+    D -->|ROLE_ADMIN| G["AdminController — Member 4"]
 
-    E --> E1[View Profile & Eligibility]
-    E --> E2[Browse Compatible Open Requests]
-    E --> E3[Respond / Pledge to Request]
-    E --> E4[View Donation History]
+    E --> E1["View Eligibility & Donation Summary"]
+    E --> E2["Browse Open / Incompatible Requests"]
+    E --> E3["Toggle 'Marked for donation'"]
 
-    F --> F1[Create Blood Request]
-    F --> F2[DonorMatchingService]
-    F2 -->|Filter by BloodCompatibility + District + 90-day Rule| F3[Exact & Compatible Donors]
-    F --> F4[Mark Request Fulfilled & Record Donations]
+    F --> F1["Create Blood Request"]
+    F --> F2["DonorMatchingService — Member 2"]
+    F2 -->|BloodCompatibility + District + 90-Day Rule| F3["Exact & Compatible Donors"]
+    F --> F4["Mark Fulfilled & Record Donations"]
 
-    G --> G1[Verify / Manage Hospitals & Users]
-    G --> G2[Monitor All Blood Requests]
+    G --> G1["Verify Hospitals & Manage Users"]
+    G --> G2["Monitor All Blood Requests"]
 
-    E & F & G --> S[Service Layer]
-    S --> R[Spring Data JPA Repositories]
-    R --> DB[(MySQL / PostgreSQL Database)]
+    E & F & G --> S["Service Layer — Member 2 & 3"]
+    S --> R["JPA Repositories & Entities — Member 1"]
+    R --> DB[("MySQL on filess.io / Render — Member 1 & 5")]
 ```
 
 ---
@@ -222,3 +240,15 @@ Spring Data JPA interfaces for database access:
 | Admin    | `admin@blooddonor.local`                              | `admin123`    |
 | Hospital | `hospital1@blooddonor.local` (`hospital2`, `hospital3`) | `hospital123` |
 | Donor    | `donor1@blooddonor.local` … `donor40@blooddonor.local` | `donor123`    |
+
+---
+
+## Team Role Division (5 Members)
+
+| Member | Role | Responsibilities | Owned Files |
+|---|---|---|---|
+| **Member 1** | **Database & Domain Architect** | MySQL schema design, JPA entities, table relationships, and data access repositories | `entity/*`, `repository/*`, `application.properties`, `application-mysql.properties` |
+| **Member 2** | **Core Business Logic & Matching** | 90-day donation eligibility rule, ABO/Rh compatibility matrix, request matching, and exception handling | `service/DonorMatchingService.java`, `service/RequestService.java`, `util/BloodCompatibility.java`, `exception/*`, `BloodCompatibilityTest.java` |
+| **Member 3** | **Security & Data Seeding** | Authentication, BCrypt password hashing, role-based access control, and demo data seeding | `config/SecurityConfig.java`, `config/DataSeeder.java`, `service/CustomUserDetailsService.java`, `service/CurrentUserService.java`, `controller/GlobalModelAdvice.java` |
+| **Member 4** | **Web Controllers & Validation** | MVC routing, form validation (DTOs), donor/hospital/admin workflows, and redirects | `controller/HomeController.java`, `controller/AuthController.java`, `controller/DonorController.java`, `controller/HospitalController.java`, `controller/AdminController.java`, `dto/*` |
+| **Member 5** | **Frontend UI/UX & DevOps** | Thymeleaf HTML pages, custom CSS design system, dark/light mode, Dockerization, and Render/filess.io deployment | `templates/**`, `static/css/style.css`, `Dockerfile`, `pom.xml`, `SETUP.md` |
