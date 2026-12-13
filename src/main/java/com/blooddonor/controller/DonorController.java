@@ -37,7 +37,7 @@ public class DonorController {
         var donationList = donations.findByDonorOrderByDonationDateDesc(donor);
         var openRequests = requestService.openRequestsFor(donor, showIncompatible);
         var compatibleIds = openRequests.stream()
-                .filter(r -> com.blooddonor.service.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
+                .filter(r -> com.blooddonor.util.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .map(BloodRequest::getId)
                 .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
@@ -55,7 +55,7 @@ public class DonorController {
         Donor donor = currentUser.currentDonor(auth);
         var openRequests = requestService.openRequestsFor(donor, showIncompatible);
         var compatibleIds = openRequests.stream()
-                .filter(r -> com.blooddonor.service.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
+                .filter(r -> com.blooddonor.util.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .map(BloodRequest::getId)
                 .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
