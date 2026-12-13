@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Hospital Dashboard — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Hospital portal</span>
+            <h1 class="display-lg" style="margin-top: 6px;" th:text="${hospital.hospitalName}"></h1>
+            <div class="page-header-meta">
+                <span th:text="${hospital.district.label}"></span>
+                <span th:if="${hospital.verified}" class="pill pill-success">Verified</span>
+                <span th:unless="${hospital.verified}" class="pill pill-warning">Pending verification</span>
+            </div>
+        </div>
+        <div class="page-actions" th:if="${hospital.verified}">
+            <a class="btn btn-primary" th:href="@{/hospital/requests/new}">+ Post blood request</a>
+        </div>
+    </div>
+
+    <div th:unless="${hospital.verified}" class="banner banner-warning">
+        <span class="banner-title">Verification pending</span>
+        <span>Your hospital is not verified yet. An administrator must verify it before you can post blood requests.</span>
+    </div>
+
+    <div class="section-head">
+        <h2 class="display-sm">My blood requests</h2>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Blood</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>District</th>
+                        <th>Needed by</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${requests}">
+                        <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>
+                        <td class="mono" th:text="${r.units}"></td>
+                        <td><span class="pill" th:classappend="'pill-' + ${r.urgency}" th:text="${r.urgency}"></span></td>
+                        <td th:text="${r.district.label}"></td>
+                        <td class="mono" th:text="${r.neededBy}"></td>
+                        <td>
+                            <span class="pill"
+                                  th:classappend="${r.status.name() == 'OPEN'} ? 'pill-warning' :
+                                                  (${r.status.name() == 'FULFILLED'} ? 'pill-success' : 'pill-neutral')"
+                                  th:text="${r.status}"></span>
+                        </td>
+                        <td style="text-align: right;">
+                            <a class="btn btn-secondary btn-sm" th:href="@{/hospital/requests/{id}(id=${r.id})}">View matches</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(requests)}">
+                        <td colspan="7" class="table-empty">No requests posted yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

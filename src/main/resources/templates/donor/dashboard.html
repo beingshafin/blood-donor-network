@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Donor Dashboard — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Donor dashboard</span>
+            <h1 class="display-lg" style="margin-top: 6px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span th:text="${donor.name}"></span>
+                <span class="pill pill-blood" th:text="${donor.bloodGroup.label}"></span>
+            </h1>
+            <div class="page-header-meta">
+                <span th:text="${donor.district.label}"></span>
+                <span th:if="${donor.area}" th:text="'· ' + ${donor.area}"></span>
+            </div>
+        </div>
+        <div class="page-actions">
+            <form th:action="@{/donor/availability}" method="post">
+                <button class="btn btn-secondary" type="submit"
+                        th:text="${donor.available} ? 'Mark me unavailable' : 'Mark me available'"></button>
+            </form>
+            <a class="btn btn-secondary" th:href="@{/donor/profile}">Edit profile</a>
+            <a class="btn btn-secondary" th:href="@{/donor/history}">Donation history</a>
+        </div>
+    </div>
+
+    <div class="banner" th:classappend="${donor.eligibleNow} ? 'banner-success' : 'banner-warning'">
+        <div>
+            <span class="banner-title" th:if="${donor.eligibleNow}">Eligible now</span>
+            <span th:if="${donor.eligibleNow}">— you can donate today.</span>
+            <span class="banner-title" th:unless="${donor.eligibleNow}">Not eligible yet</span>
+            <span th:if="${!donor.available}">— you are currently marked unavailable.</span>
+            <span th:if="${donor.available and donor.daysUntilEligible() > 0}"
+                  th:text="'— eligible again in ' + ${donor.daysUntilEligible()} + ' day(s).'"></span>
+        </div>
+        <div class="text-caption" style="margin-top: 4px; color: inherit; opacity: 0.85;">
+            <span th:if="${donor.lastDonationDate != null}"
+                  th:text="'Last donation: ' + ${donor.lastDonationDate}"></span>
+            <span th:if="${donor.lastDonationDate == null}">No previous donations recorded.</span>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <h2 class="display-sm">Open requests you can give to</h2>
+            <p class="text-small text-muted" style="margin-top: 4px;">
+                Matched to your district and blood-group compatibility.
+            </p>
+        </div>
+        <a class="btn btn-ghost btn-sm" th:href="@{/donor/requests}">View all requests →</a>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Blood</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>Needed by</th>
+                        <th>Note</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${openRequests}">
+                        <td class="td-strong" th:text="${r.hospital.hospitalName}"></td>
+                        <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>
+                        <td class="mono" th:text="${r.units}"></td>
+                        <td><span class="pill" th:classappend="'pill-' + ${r.urgency}" th:text="${r.urgency}"></span></td>
+                        <td class="mono" th:text="${r.neededBy}"></td>
+                        <td th:text="${r.note} ?: '—'"></td>
+                        <td style="text-align: right;">
+                            <form th:action="@{/donor/requests/{id}/respond(id=${r.id})}" method="post">
+                                <button class="btn btn-primary btn-sm" type="submit">I can donate</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(openRequests)}">
+                        <td colspan="7" class="table-empty">
+                            No open requests in your district that you can give to right now.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

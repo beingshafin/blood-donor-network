@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Register as Hospital — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="form-wrap">
+        <div class="card card-lg">
+            <span class="eyebrow">Hospital registration</span>
+            <h1 class="display-md" style="margin-top: 8px;">Register as hospital</h1>
+            <p class="text-small text-muted" style="margin-top: 6px; margin-bottom: 24px;">
+                An administrator must verify your hospital before you can publish blood requests.
+            </p>
+
+            <form th:action="@{/register/hospital}" th:object="${form}" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="hospitalName">Hospital name</label>
+                    <input id="hospitalName" th:field="*{hospitalName}" class="form-control">
+                    <div class="form-error" th:errors="*{hospitalName}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="name">Contact person</label>
+                    <input id="name" th:field="*{name}" class="form-control">
+                    <div class="form-error" th:errors="*{name}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input id="email" type="email" th:field="*{email}" class="form-control" placeholder="coordinator@hospital.org">
+                    <div class="form-error" th:errors="*{email}"></div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input id="password" type="password" th:field="*{password}" class="form-control">
+                        <div class="form-error" th:errors="*{password}"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone (01XXXXXXXXX)</label>
+                        <input id="phone" th:field="*{phone}" class="form-control mono" placeholder="01712345678">
+                        <div class="form-error" th:errors="*{phone}"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="district">District</label>
+                    <select id="district" th:field="*{district}" class="form-select">
+                        <option value="">Select…</option>
+                        <option th:each="d : ${districts}" th:value="${d}" th:text="${d.label}"></option>
+                    </select>
+                    <div class="form-error" th:errors="*{district}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="address">Address</label>
+                    <input id="address" th:field="*{address}" class="form-control">
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit">Create hospital account</button>
+            </form>
+
+            <p class="text-small text-muted" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline-soft);">
+                Already registered? <a th:href="@{/login}" style="text-decoration: underline;">Sign in</a>.
+            </p>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Post Blood Request — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="form-wrap">
+        <a class="back-link" th:href="@{/hospital/dashboard}">← Back to dashboard</a>
+
+        <div class="card card-lg">
+            <span class="eyebrow">New blood request</span>
+            <h1 class="display-md" style="margin-top: 8px; margin-bottom: 24px;">Post a blood request</h1>
+
+            <div th:unless="${hospital.verified}" class="banner banner-warning">
+                <span class="banner-title">Verification required</span>
+                <span>Your hospital is not verified yet, so this request cannot be posted.</span>
+            </div>
+
+            <form th:action="@{/hospital/requests}" th:object="${form}" method="post">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="bloodGroup">Blood group needed</label>
+                        <select id="bloodGroup" th:field="*{bloodGroup}" class="form-select">
+                            <option value="">Select…</option>
+                            <option th:each="g : ${bloodGroups}" th:value="${g}" th:text="${g.label}"></option>
+                        </select>
+                        <div class="form-error" th:errors="*{bloodGroup}"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="units">Units (1–10)</label>
+                        <input id="units" type="number" min="1" max="10" th:field="*{units}" class="form-control mono">
+                        <div class="form-error" th:errors="*{units}"></div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="urgency">Urgency</label>
+                        <select id="urgency" th:field="*{urgency}" class="form-select">
+                            <option th:each="u : ${urgencies}" th:value="${u}" th:text="${u}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="district">District</label>
+                        <select id="district" th:field="*{district}" class="form-select">
+                            <option th:each="d : ${districts}" th:value="${d}" th:text="${d.label}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="neededBy">Needed by</label>
+                    <input id="neededBy" type="date" th:field="*{neededBy}" class="form-control mono">
+                    <div class="form-error" th:errors="*{neededBy}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="note">Note (optional)</label>
+                    <textarea id="note" th:field="*{note}" class="form-control" rows="3"
+                              placeholder="e.g. Emergency surgery patient"></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit" th:disabled="${!hospital.verified}">
+                    Post request
+                </button>
+            </form>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

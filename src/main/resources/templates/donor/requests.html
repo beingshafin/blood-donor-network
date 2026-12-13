@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Open Requests — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Matching requests</span>
+            <h1 class="display-lg" style="margin-top: 6px;">
+                Open requests in <span th:text="${donor.district.label}"></span>
+            </h1>
+            <div class="page-header-meta">
+                <span>Showing requests compatible with</span>
+                <span class="pill pill-blood" th:text="${donor.bloodGroup.label}"></span>
+            </div>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-secondary" th:href="@{/donor/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Blood</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>Needed by</th>
+                        <th>Note</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${openRequests}">
+                        <td class="td-strong" th:text="${r.hospital.hospitalName}"></td>
+                        <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>
+                        <td class="mono" th:text="${r.units}"></td>
+                        <td><span class="pill" th:classappend="'pill-' + ${r.urgency}" th:text="${r.urgency}"></span></td>
+                        <td class="mono" th:text="${r.neededBy}"></td>
+                        <td th:text="${r.note} ?: '—'"></td>
+                        <td style="text-align: right;">
+                            <form th:action="@{/donor/requests/{id}/respond(id=${r.id})}" method="post">
+                                <button class="btn btn-primary btn-sm" type="submit">I can donate</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(openRequests)}">
+                        <td colspan="7" class="table-empty">
+                            No open requests in your district that you can give to right now.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

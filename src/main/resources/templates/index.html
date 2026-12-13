@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Blood Donor Network — District-Matched Blood Coordination</title></head>
+<body>
+<section>
+
+    <div class="hero-band">
+        <span class="eyebrow">District-matched blood network</span>
+        <h1 class="display-mega" style="margin-top: 16px;">
+            Connect urgent hospital needs with eligible donors.
+        </h1>
+        <p class="hero-sub">
+            A calm, reliable registry linking hospitals with verified local donors — filtered by blood-group compatibility, same-district proximity, and the 90-day recovery rule.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" th:href="@{/register/donor}">Register as donor</a>
+            <a class="btn btn-secondary" th:href="@{/register/hospital}">Register as hospital</a>
+            <a class="btn btn-ghost" th:if="${currentEmail == null}" th:href="@{/login}">Sign in →</a>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card card-lg">
+            <span class="eyebrow">For Donors</span>
+            <h2 class="display-sm" style="margin-top: 10px;">Give when your district needs you</h2>
+            <p style="margin-top: 12px;">
+                Register with your blood group and district. Your dashboard only shows open requests you are medically eligible to fulfil, and you can respond with a single click.
+            </p>
+            <div style="margin-top: 20px;">
+                <a class="btn btn-secondary" th:href="@{/register/donor}">Create donor account</a>
+            </div>
+        </div>
+
+        <div class="card card-lg">
+            <span class="eyebrow">For Hospitals</span>
+            <h2 class="display-sm" style="margin-top: 10px;">Reach verified matches immediately</h2>
+            <p style="margin-top: 12px;">
+                Post a blood request with urgency and unit count. Instantly view exact matches, compatible donors, and responders — complete with direct contact numbers.
+            </p>
+            <div style="margin-top: 20px;">
+                <a class="btn btn-secondary" th:href="@{/register/hospital}">Create hospital account</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-block">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">How matching works</span>
+                <h2 class="display-md" style="margin-top: 8px;">Three strict criteria before any match</h2>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="eyebrow mono">01 · Compatibility</span>
+                <h3 class="title-sm" style="margin-top: 10px;">ABO &amp; Rh rules</h3>
+                <p class="text-small" style="margin-top: 8px;">
+                    Hospitals see exact blood-group matches first, followed by medically compatible donor groups that can safely transfuse.
+                </p>
+            </div>
+            <div class="card">
+                <span class="eyebrow mono">02 · Proximity</span>
+                <h3 class="title-sm" style="margin-top: 10px;">Same-district focus</h3>
+                <p class="text-small" style="margin-top: 8px;">
+                    Requests are scoped to the hospital’s district so donors only see urgent needs they can realistically reach in time.
+                </p>
+            </div>
+            <div class="card">
+                <span class="eyebrow mono">03 · Recovery</span>
+                <h3 class="title-sm" style="margin-top: 10px;">90-day eligibility</h3>
+                <p class="text-small" style="margin-top: 8px;">
+                    Donors are automatically marked ineligible for 90 days after each recorded donation, protecting donor health without manual tracking.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-block">
+        <div class="card card-lg">
+            <div class="section-head" style="margin-bottom: 20px;">
+                <div>
+                    <span class="eyebrow">Quick reference</span>
+                    <h2 class="display-sm" style="margin-top: 8px;">Blood-group compatibility at a glance</h2>
+                </div>
+                <span class="pill pill-neutral mono">90-day minimum interval</span>
+            </div>
+            <div class="compat-grid">
+                <div class="compat-cell">
+                    <div class="compat-group">O−</div>
+                    <div class="compat-desc">Universal red-cell donor. Can give to any blood group.</div>
+                </div>
+                <div class="compat-cell">
+                    <div class="compat-group">O+</div>
+                    <div class="compat-desc">Gives to O+, A+, B+, and AB+ recipients.</div>
+                </div>
+                <div class="compat-cell">
+                    <div class="compat-group">A− / A+</div>
+                    <div class="compat-desc">A− gives to A± and AB±; A+ gives to A+ and AB+.</div>
+                </div>
+                <div class="compat-cell">
+                    <div class="compat-group">B− / B+</div>
+                    <div class="compat-desc">B− gives to B± and AB±; B+ gives to B+ and AB+.</div>
+                </div>
+                <div class="compat-cell">
+                    <div class="compat-group">AB−</div>
+                    <div class="compat-desc">Gives to AB− and AB+. Receives from all Rh− groups.</div>
+                </div>
+                <div class="compat-cell">
+                    <div class="compat-group">AB+</div>
+                    <div class="compat-desc">Universal recipient. Gives to AB+ recipients.</div>
+                </div>
+                <div class="compat-cell" style="grid-column: span 2;">
+                    <div class="compat-group" style="color: var(--ink);">Availability toggle</div>
+                    <div class="compat-desc">Even when eligible by date, donors can pause requests anytime from their dashboard with a single toggle.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

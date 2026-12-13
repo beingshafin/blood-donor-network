@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Edit Profile — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="form-wrap">
+        <a class="back-link" th:href="@{/donor/dashboard}">← Back to dashboard</a>
+
+        <div class="card card-lg">
+            <span class="eyebrow">Donor settings</span>
+            <h1 class="display-md" style="margin-top: 8px; margin-bottom: 24px;">Edit profile</h1>
+
+            <form th:action="@{/donor/profile}" th:object="${form}" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full name</label>
+                    <input id="name" th:field="*{name}" class="form-control">
+                    <div class="form-error" th:errors="*{name}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone (01XXXXXXXXX)</label>
+                    <input id="phone" th:field="*{phone}" class="form-control mono">
+                    <div class="form-error" th:errors="*{phone}"></div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="bloodGroup">Blood group</label>
+                        <select id="bloodGroup" th:field="*{bloodGroup}" class="form-select">
+                            <option th:each="g : ${bloodGroups}" th:value="${g}" th:text="${g.label}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="district">District</label>
+                        <select id="district" th:field="*{district}" class="form-select">
+                            <option th:each="d : ${districts}" th:value="${d}" th:text="${d.label}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="area">Area</label>
+                    <input id="area" th:field="*{area}" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="lastDonationDate">Last donation date (leave empty if never)</label>
+                    <input id="lastDonationDate" type="date" th:field="*{lastDonationDate}" class="form-control mono">
+                    <div class="form-error" th:errors="*{lastDonationDate}"></div>
+                </div>
+
+                <label class="form-check" for="available">
+                    <input type="checkbox" th:field="*{available}" class="form-check-input" id="available">
+                    <span class="form-check-label">I am available to donate</span>
+                </label>
+
+                <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+            </form>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

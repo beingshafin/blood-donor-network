@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Sign In — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="auth-wrap">
+        <div class="card card-lg">
+            <span class="eyebrow">Account access</span>
+            <h1 class="display-md" style="margin-top: 8px; margin-bottom: 24px;">Sign in</h1>
+
+            <div th:if="${param.error}" class="banner banner-error">Invalid email or password.</div>
+            <div th:if="${param.logout}" class="banner banner-info">You have been signed out.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="username">Email</label>
+                    <input id="username" type="email" name="username" class="form-control" placeholder="you@example.com" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input id="password" type="password" name="password" class="form-control" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+            </form>
+
+            <p class="text-small text-muted" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline-soft);">
+                No account yet?
+                <a th:href="@{/register/donor}" style="text-decoration: underline;">Register as donor</a>
+                or
+                <a th:href="@{/register/hospital}" style="text-decoration: underline;">as hospital</a>.
+            </p>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

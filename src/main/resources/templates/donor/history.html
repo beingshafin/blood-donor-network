@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Donation History — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Donor record</span>
+            <h1 class="display-lg" style="margin-top: 6px;">My donation history</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-secondary" th:href="@{/donor/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Hospital</th>
+                        <th>Blood group requested</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="d : ${donations}">
+                        <td class="mono td-strong" th:text="${d.donationDate}"></td>
+                        <td th:text="${d.request != null ? d.request.hospital.hospitalName : '—'}"></td>
+                        <td>
+                            <span th:if="${d.request != null}" class="pill pill-blood" th:text="${d.request.bloodGroup.label}"></span>
+                            <span th:if="${d.request == null}">—</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(donations)}">
+                        <td colspan="3" class="table-empty">
+                            No donations recorded yet. When a hospital marks you as a donor, it will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>All Users — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Administration</span>
+            <h1 class="display-lg" style="margin-top: 6px;">All users</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-secondary" th:href="@{/admin/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="u : ${users}">
+                        <td class="td-strong" th:text="${u.name}"></td>
+                        <td class="mono" th:text="${u.email}"></td>
+                        <td class="mono" th:text="${u.phone}"></td>
+                        <td><span class="pill pill-neutral" th:text="${u.role}"></span></td>
+                        <td class="mono" th:text="${#temporals.format(u.createdAt, 'yyyy-MM-dd')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

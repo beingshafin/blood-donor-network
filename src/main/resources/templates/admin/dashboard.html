@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Admin Dashboard — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Administration</span>
+            <h1 class="display-lg" style="margin-top: 6px;">Admin dashboard</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-secondary" th:href="@{/admin/users}">View all users</a>
+            <a class="btn btn-secondary" th:href="@{/admin/requests}">View all requests</a>
+        </div>
+    </div>
+
+    <div class="grid-stats" style="margin-bottom: var(--space-xxl);">
+        <div class="card">
+            <div class="stat-value" th:text="${openRequests}"></div>
+            <div class="stat-label">Open requests</div>
+        </div>
+        <div class="card">
+            <div class="stat-value" th:text="${fulfilledRequests}"></div>
+            <div class="stat-label">Fulfilled requests</div>
+        </div>
+        <div class="card grid-span-2">
+            <span class="eyebrow">Donors per blood group</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 12px;">
+                <span th:each="entry : ${donorStats}" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <span class="pill pill-blood" th:text="${entry.key}"></span>
+                    <span class="mono td-strong" th:text="${entry.value}"></span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div>
+            <h2 class="display-sm">Hospitals</h2>
+            <p class="text-small text-muted" style="margin-top: 4px;">Verify hospitals before they can post blood requests.</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>District</th>
+                        <th>Contact</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="h : ${hospitals}">
+                        <td class="td-strong" th:text="${h.hospitalName}"></td>
+                        <td th:text="${h.district.label}"></td>
+                        <td th:text="${h.name} + ' (' + ${h.email} + ')'"></td>
+                        <td class="mono" th:text="${h.phone}"></td>
+                        <td>
+                            <span class="pill"
+                                  th:classappend="${h.verified} ? 'pill-success' : 'pill-warning'"
+                                  th:text="${h.verified} ? 'Verified' : 'Pending'"></span>
+                        </td>
+                        <td style="text-align: right;">
+                            <form th:action="@{/admin/hospitals/{id}/toggle-verified(id=${h.id})}" method="post">
+                                <button class="btn btn-sm"
+                                        th:classappend="${h.verified} ? 'btn-secondary' : 'btn-success'"
+                                        type="submit" th:text="${h.verified} ? 'Unverify' : 'Verify'"></button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

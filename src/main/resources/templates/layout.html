@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Blood Donor Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<header class="top-nav">
+    <div class="container top-nav-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 1.75C8 1.75 3.25 6.85 3.25 10.15C3.25 12.77 5.38 14.75 8 14.75C10.62 14.75 12.75 12.77 12.75 10.15C12.75 6.85 8 1.75 8 1.75Z" fill="currentColor"/>
+                </svg>
+            </span>
+            <span>Blood Donor Network</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <ul class="nav-links">
+                <li th:if="${currentEmail == null}">
+                    <a class="nav-link" th:href="@{/register/donor}">For Donors</a>
+                </li>
+                <li th:if="${currentEmail == null}">
+                    <a class="nav-link" th:href="@{/register/hospital}">For Hospitals</a>
+                </li>
+                <li th:if="${currentEmail == null}">
+                    <a class="nav-link" th:href="@{/login}">Sign in</a>
+                </li>
+                <li th:if="${currentEmail == null}">
+                    <a class="btn btn-primary btn-sm" th:href="@{/register/donor}">Donate blood</a>
+                </li>
+
+                <li th:if="${currentRole == 'DONOR'}">
+                    <a class="nav-link" th:href="@{/donor/dashboard}">Dashboard</a>
+                </li>
+                <li th:if="${currentRole == 'DONOR'}">
+                    <a class="nav-link" th:href="@{/donor/requests}">Open Requests</a>
+                </li>
+                <li th:if="${currentRole == 'DONOR'}">
+                    <a class="nav-link" th:href="@{/donor/history}">My Donations</a>
+                </li>
+                <li th:if="${currentRole == 'DONOR'}">
+                    <a class="nav-link" th:href="@{/donor/profile}">Profile</a>
+                </li>
+
+                <li th:if="${currentRole == 'HOSPITAL'}">
+                    <a class="nav-link" th:href="@{/hospital/dashboard}">Dashboard</a>
+                </li>
+                <li th:if="${currentRole == 'HOSPITAL'}">
+                    <a class="nav-link" th:href="@{/hospital/requests/new}">Post Request</a>
+                </li>
+
+                <li th:if="${currentRole == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/dashboard}">Dashboard</a>
+                </li>
+                <li th:if="${currentRole == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/users}">Users</a>
+                </li>
+                <li th:if="${currentRole == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin/requests}">Requests</a>
+                </li>
+            </ul>
+
+            <div class="nav-user" th:if="${currentEmail != null}">
+                <span class="nav-email" th:text="${currentEmail}"></span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn btn-secondary btn-sm" type="submit">Sign out</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="container site-main">
+    <div th:if="${success}" class="banner banner-success" role="status" th:text="${success}"></div>
+    <div th:if="${error}" class="banner banner-error" role="alert" th:text="${error}"></div>
+    <div th:replace="${content}"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>Blood Donor Network — District-matched emergency coordination</span>
+        <div class="footer-links" th:if="${currentEmail == null}">
+            <a th:href="@{/register/donor}">Register as donor</a>
+            <a th:href="@{/register/hospital}">Register as hospital</a>
+            <a th:href="@{/login}">Sign in</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        var btn = document.getElementById('navToggle');
+        var menu = document.getElementById('navMenu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', function () {
+            var open = menu.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    })();
+</script>
+</body>
+</html>

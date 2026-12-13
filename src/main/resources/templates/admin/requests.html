@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>All Requests — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Administration</span>
+            <h1 class="display-lg" style="margin-top: 6px;">All blood requests</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-secondary" th:href="@{/admin/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Blood</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>District</th>
+                        <th>Needed by</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${requests}">
+                        <td class="td-strong" th:text="${r.hospital.hospitalName}"></td>
+                        <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>
+                        <td class="mono" th:text="${r.units}"></td>
+                        <td><span class="pill" th:classappend="'pill-' + ${r.urgency}" th:text="${r.urgency}"></span></td>
+                        <td th:text="${r.district.label}"></td>
+                        <td class="mono" th:text="${r.neededBy}"></td>
+                        <td>
+                            <span class="pill"
+                                  th:classappend="${r.status.name() == 'OPEN'} ? 'pill-warning' :
+                                                  (${r.status.name() == 'FULFILLED'} ? 'pill-success' : 'pill-neutral')"
+                                  th:text="${r.status}"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

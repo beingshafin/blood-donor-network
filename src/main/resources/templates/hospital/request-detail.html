@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::section})}">
+<head><title>Request Details — Blood Donor Network</title></head>
+<body>
+<section>
+
+    <a class="back-link" th:href="@{/hospital/dashboard}">← Back to dashboard</a>
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Request details &amp; matches</span>
+            <h1 class="display-lg" style="margin-top: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span>Need</span>
+                <span class="pill pill-blood" th:text="${request.bloodGroup.label}"></span>
+                <span class="mono" style="font-size: 0.75em;" th:text="'× ' + ${request.units} + ' unit(s)'"></span>
+                <span class="pill" th:classappend="'pill-' + ${request.urgency}" th:text="${request.urgency}"></span>
+                <span class="pill"
+                      th:classappend="${request.status.name() == 'OPEN'} ? 'pill-warning' :
+                                      (${request.status.name() == 'FULFILLED'} ? 'pill-success' : 'pill-neutral')"
+                      th:text="${request.status}"></span>
+            </h1>
+            <div class="page-header-meta">
+                <span th:text="${request.district.label}"></span>
+                <span>· needed by</span>
+                <span class="mono" th:text="${request.neededBy}"></span>
+                <span th:if="${request.note}" th:text="'· ' + ${request.note}"></span>
+            </div>
+        </div>
+    </div>
+
+    <form th:action="@{/hospital/requests/{id}/fulfil(id=${request.id})}" method="post">
+
+        <div class="section-head">
+            <div>
+                <h2 class="display-sm">Exact matches</h2>
+                <p class="text-small text-muted" style="margin-top: 4px;">Same blood group, eligible, and available in this district.</p>
+            </div>
+        </div>
+        <div class="table-card" style="margin-bottom: var(--space-xl);">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Donated?</th>
+                            <th>Name</th>
+                            <th>Blood</th>
+                            <th>Phone</th>
+                            <th>Area</th>
+                            <th>Last donation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="d : ${exactMatches}">
+                            <td><input type="checkbox" class="form-check-input" name="donorIds" th:value="${d.id}"
+                                       th:disabled="${request.status.name() != 'OPEN'}"></td>
+                            <td class="td-strong" th:text="${d.name}"></td>
+                            <td><span class="pill pill-blood" th:text="${d.bloodGroup.label}"></span></td>
+                            <td class="mono" th:text="${d.phone}"></td>
+                            <td th:text="${d.area} ?: '—'"></td>
+                            <td class="mono" th:text="${d.lastDonationDate} ?: 'Never'"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(exactMatches)}">
+                            <td colspan="6" class="table-empty">No exact matches found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <h2 class="display-sm">Compatible donors</h2>
+                <p class="text-small text-muted" style="margin-top: 4px;">Different blood group, medically compatible for this request.</p>
+            </div>
+        </div>
+        <div class="table-card" style="margin-bottom: var(--space-xl);">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Donated?</th>
+                            <th>Name</th>
+                            <th>Blood</th>
+                            <th>Phone</th>
+                            <th>Area</th>
+                            <th>Last donation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="d : ${compatibleDonors}">
+                            <td><input type="checkbox" class="form-check-input" name="donorIds" th:value="${d.id}"
+                                       th:disabled="${request.status.name() != 'OPEN'}"></td>
+                            <td class="td-strong" th:text="${d.name}"></td>
+                            <td><span class="pill pill-blood" th:text="${d.bloodGroup.label}"></span></td>
+                            <td class="mono" th:text="${d.phone}"></td>
+                            <td th:text="${d.area} ?: '—'"></td>
+                            <td class="mono" th:text="${d.lastDonationDate} ?: 'Never'"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(compatibleDonors)}">
+                            <td colspan="6" class="table-empty">No compatible donors found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <h2 class="display-sm">Donors who responded</h2>
+                <p class="text-small text-muted" style="margin-top: 4px;">Donors who clicked “I can donate” on this request.</p>
+            </div>
+        </div>
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Donated?</th>
+                            <th>Name</th>
+                            <th>Blood</th>
+                            <th>Phone</th>
+                            <th>Responded at</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="resp : ${responses}">
+                            <td><input type="checkbox" class="form-check-input" name="donorIds" th:value="${resp.donor.id}"
+                                       th:disabled="${request.status.name() != 'OPEN'}"></td>
+                            <td class="td-strong" th:text="${resp.donor.name}"></td>
+                            <td><span class="pill pill-blood" th:text="${resp.donor.bloodGroup.label}"></span></td>
+                            <td class="mono" th:text="${resp.donor.phone}"></td>
+                            <td class="mono" th:text="${#temporals.format(resp.respondedAt, 'yyyy-MM-dd HH:mm')}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(responses)}">
+                            <td colspan="5" class="table-empty">
+                                No donor has responded yet. You can still call the matched donors above.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div th:if="${request.status.name() == 'OPEN'}" class="page-actions" style="margin-top: var(--space-lg);">
+            <button class="btn btn-success" type="submit">Mark as fulfilled (tick who donated)</button>
+        </div>
+    </form>
+
+    <form th:if="${request.status.name() == 'OPEN'}"
+          th:action="@{/hospital/requests/{id}/cancel(id=${request.id})}" method="post" style="margin-top: var(--space-sm);">
+        <button class="btn btn-secondary" type="submit">Cancel this request</button>
+    </form>
+
+</section>
+</body>
+</html>
