@@ -36,16 +36,18 @@ public class DonorController {
     // Shows the donor dashboard: eligibility status, donation summary, and matching open requests
     @GetMapping("/dashboard")
     public String dashboard(@RequestParam(defaultValue = "false") boolean showIncompatible,
+                            @RequestParam(defaultValue = "false") boolean showOtherDistricts,
                             Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
         var donationList = donations.findByDonorOrderByDonationDateDesc(donor);
-        var openRequests = requestService.openRequestsFor(donor, showIncompatible);
+        var openRequests = requestService.openRequestsFor(donor, showIncompatible, showOtherDistricts);
         var compatibleIds = openRequests.stream()
                 .filter(r -> com.blooddonor.util.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .map(BloodRequest::getId)
                 .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
         model.addAttribute("showIncompatible", showIncompatible);
+        model.addAttribute("showOtherDistricts", showOtherDistricts);
         model.addAttribute("openRequests", openRequests);
         model.addAttribute("compatibleIds", compatibleIds);
         model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
@@ -53,18 +55,20 @@ public class DonorController {
         return "donor/dashboard";
     }
 
-    // Shows all open blood requests in the donor's district (optionally including incompatible groups)
+    // Shows all open blood requests (optionally including incompatible groups and other districts)
     @GetMapping("/requests")
     public String requests(@RequestParam(defaultValue = "false") boolean showIncompatible,
+                           @RequestParam(defaultValue = "false") boolean showOtherDistricts,
                            Authentication auth, Model model) {
         Donor donor = currentUser.currentDonor(auth);
-        var openRequests = requestService.openRequestsFor(donor, showIncompatible);
+        var openRequests = requestService.openRequestsFor(donor, showIncompatible, showOtherDistricts);
         var compatibleIds = openRequests.stream()
                 .filter(r -> com.blooddonor.util.BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .map(BloodRequest::getId)
                 .collect(java.util.stream.Collectors.toSet());
         model.addAttribute("donor", donor);
         model.addAttribute("showIncompatible", showIncompatible);
+        model.addAttribute("showOtherDistricts", showOtherDistricts);
         model.addAttribute("openRequests", openRequests);
         model.addAttribute("compatibleIds", compatibleIds);
         model.addAttribute("respondedIds", requestService.respondedRequestIds(donor));
@@ -75,6 +79,7 @@ public class DonorController {
     @PostMapping("/requests/{id}/respond")
     public String respond(@PathVariable Long id,
                           @RequestParam(defaultValue = "false") boolean showIncompatible,
+                          @RequestParam(defaultValue = "false") boolean showOtherDistricts,
                           @RequestHeader(value = "Referer", required = false) String referer,
                           Authentication auth, RedirectAttributes flash) {
         Donor donor = currentUser.currentDonor(auth);
@@ -84,7 +89,9 @@ public class DonorController {
                 : "Removed your donation mark for this request.");
         String target = (referer != null && referer.contains("/donor/dashboard"))
                 ? "/donor/dashboard" : "/donor/requests";
-        return "redirect:" + target + (showIncompatible ? "?showIncompatible=true" : "");
+        return "redirect:" + target
+                + "?showIncompatible=" + showIncompatible
+                + "&showOtherDistricts=" + showOtherDistricts;
     }
 
     // Opens the edit-profile form pre-filled with the donor's current information

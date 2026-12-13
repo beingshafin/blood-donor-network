@@ -62,14 +62,19 @@
             </p>
         </div>
         <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <form th:action="@{/donor/dashboard}" method="get" style="margin: 0;">
+            <form th:action="@{/donor/dashboard}" method="get" style="margin: 0; display: flex; gap: 16px; flex-wrap: wrap;">
                 <label class="form-check" style="margin-bottom: 0;">
                     <input type="checkbox" class="form-check-input" name="showIncompatible" value="true"
                            th:checked="${showIncompatible}" onchange="this.form.submit()">
                     <span class="form-check-label">Show incompatible requests</span>
                 </label>
+                <label class="form-check" style="margin-bottom: 0;">
+                    <input type="checkbox" class="form-check-input" name="showOtherDistricts" value="true"
+                           th:checked="${showOtherDistricts}" onchange="this.form.submit()">
+                    <span class="form-check-label">Show requests from other districts</span>
+                </label>
             </form>
-            <a class="btn btn-ghost btn-sm" th:href="@{/donor/requests(showIncompatible=${showIncompatible})}">View all →</a>
+            <a class="btn btn-ghost btn-sm" th:href="@{/donor/requests(showIncompatible=${showIncompatible},showOtherDistricts=${showOtherDistricts})}">View all →</a>
         </div>
     </div>
 
@@ -79,6 +84,7 @@
                 <thead>
                     <tr>
                         <th>Hospital</th>
+                        <th>District</th>
                         <th>Blood</th>
                         <th>Match</th>
                         <th>Units</th>
@@ -94,6 +100,7 @@
                                  isCompat=${compatibleIds.contains(r.id)},
                                  isMarked=${respondedIds.contains(r.id)}">
                         <td class="td-strong" th:text="${r.hospital.hospitalName}"></td>
+                        <td th:text="${r.district.label}"></td>
                         <td><span class="pill pill-blood" th:text="${r.bloodGroup.label}"></span></td>
                         <td>
                             <span th:if="${isExact}" class="pill pill-success">Exact match</span>
@@ -107,6 +114,7 @@
                         <td style="text-align: right;">
                             <form th:if="${isCompat}" th:action="@{/donor/requests/{id}/respond(id=${r.id})}" method="post">
                                 <input type="hidden" name="showIncompatible" th:value="${showIncompatible}">
+                                <input type="hidden" name="showOtherDistricts" th:value="${showOtherDistricts}">
                                 <button th:if="${isMarked}" class="btn btn-success btn-sm" type="submit">✓ Marked for donation</button>
                                 <button th:unless="${isMarked}" class="btn btn-primary btn-sm" type="submit">I can donate</button>
                             </form>
@@ -114,7 +122,7 @@
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(openRequests)}">
-                        <td colspan="8" class="table-empty">
+                        <td colspan="9" class="table-empty">
                             No open requests in your district right now.
                         </td>
                     </tr>

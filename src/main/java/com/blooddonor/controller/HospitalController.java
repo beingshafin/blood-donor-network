@@ -69,12 +69,15 @@ public class HospitalController {
 
     // Shows exact matches, compatible donors, and donors who responded for a specific request
     @GetMapping("/requests/{id}")
-    public String requestDetail(@PathVariable Long id, Authentication auth, Model model) {
+    public String requestDetail(@PathVariable Long id,
+                                @RequestParam(defaultValue = "false") boolean showOtherDistricts,
+                                Authentication auth, Model model) {
         Hospital hospital = currentUser.currentHospital(auth);
         BloodRequest request = requestService.ownRequest(hospital, id);
-        DonorMatchingService.MatchResult matches = matching.findMatches(request);
+        DonorMatchingService.MatchResult matches = matching.findMatches(request, showOtherDistricts);
         model.addAttribute("hospital", hospital);
         model.addAttribute("request", request);
+        model.addAttribute("showOtherDistricts", showOtherDistricts);
         model.addAttribute("exactMatches", matches.exactMatches());
         model.addAttribute("compatibleDonors", matches.compatibleDonors());
         model.addAttribute("responses", requestService.responsesOf(request));

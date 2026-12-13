@@ -26,11 +26,16 @@ public class DonorMatchingService {
 
     @Transactional(readOnly = true)
     public MatchResult findMatches(BloodRequest request) {
+        return findMatches(request, false);
+    }
+
+    @Transactional(readOnly = true)
+    public MatchResult findMatches(BloodRequest request, boolean includeOtherDistricts) {
         LocalDate cutoff = LocalDate.now().minusDays(Donor.MIN_DAYS_BETWEEN_DONATIONS);
-        List<Donor> eligible = donors.findEligible(
-                request.getDistrict(),
-                BloodCompatibility.donorGroupsFor(request.getBloodGroup()),
-                cutoff);
+        var groups = BloodCompatibility.donorGroupsFor(request.getBloodGroup());
+        List<Donor> eligible = includeOtherDistricts
+                ? donors.findEligibleAllDistricts(groups, cutoff)
+                : donors.findEligible(request.getDistrict(), groups, cutoff);
 
         // Longest since last donation first; never-donated (null) comes first of all.
         Comparator<Donor> byWaitingLongest = Comparator.comparing(

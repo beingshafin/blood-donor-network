@@ -16,6 +16,10 @@ public interface BloodRequestRepository extends JpaRepository<BloodRequest, Long
     List<BloodRequest> findByDistrictAndStatusOrderByNeededByAsc(
             @Param("district") District district, @Param("status") RequestStatus status);
 
+    @Query("SELECT r FROM BloodRequest r JOIN FETCH r.hospital " +
+           "WHERE r.status = :status ORDER BY r.neededBy ASC")
+    List<BloodRequest> findByStatusOrderByNeededByAsc(@Param("status") RequestStatus status);
+
     @Query("SELECT r FROM BloodRequest r JOIN FETCH r.hospital ORDER BY r.createdAt DESC")
     List<BloodRequest> findAllByOrderByCreatedAtDesc();
 

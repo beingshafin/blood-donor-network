@@ -26,6 +26,15 @@
                 <span th:if="${request.note}" th:text="'· ' + ${request.note}"></span>
             </div>
         </div>
+        <div class="page-actions">
+            <form th:action="@{/hospital/requests/{id}(id=${request.id})}" method="get" style="margin: 0;">
+                <label class="form-check" style="margin-bottom: 0;">
+                    <input type="checkbox" class="form-check-input" name="showOtherDistricts" value="true"
+                           th:checked="${showOtherDistricts}" onchange="this.form.submit()">
+                    <span class="form-check-label">Show donors from other districts</span>
+                </label>
+            </form>
+        </div>
     </div>
 
     <form th:action="@{/hospital/requests/{id}/fulfil(id=${request.id})}" method="post">
@@ -45,6 +54,7 @@
                             <th>Name</th>
                             <th>Blood</th>
                             <th>Phone</th>
+                            <th>District</th>
                             <th>Area</th>
                             <th>Last donation</th>
                         </tr>
@@ -56,11 +66,12 @@
                             <td class="td-strong" th:text="${d.name}"></td>
                             <td><span class="pill pill-blood" th:text="${d.bloodGroup.label}"></span></td>
                             <td class="mono" th:text="${d.phone}"></td>
+                            <td th:text="${d.district.label}"></td>
                             <td th:text="${d.area} ?: '—'"></td>
                             <td class="mono" th:text="${d.lastDonationDate} ?: 'Never'"></td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(exactMatches)}">
-                            <td colspan="6" class="table-empty">No exact matches found.</td>
+                            <td colspan="7" class="table-empty">No exact matches found.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -82,6 +93,7 @@
                             <th>Name</th>
                             <th>Blood</th>
                             <th>Phone</th>
+                            <th>District</th>
                             <th>Area</th>
                             <th>Last donation</th>
                         </tr>
@@ -93,11 +105,12 @@
                             <td class="td-strong" th:text="${d.name}"></td>
                             <td><span class="pill pill-blood" th:text="${d.bloodGroup.label}"></span></td>
                             <td class="mono" th:text="${d.phone}"></td>
+                            <td th:text="${d.district.label}"></td>
                             <td th:text="${d.area} ?: '—'"></td>
                             <td class="mono" th:text="${d.lastDonationDate} ?: 'Never'"></td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(compatibleDonors)}">
-                            <td colspan="6" class="table-empty">No compatible donors found.</td>
+                            <td colspan="7" class="table-empty">No compatible donors found.</td>
                         </tr>
                     </tbody>
                 </table>

@@ -23,4 +23,10 @@ public interface DonorRepository extends JpaRepository<Donor, Long> {
     List<Donor> findEligible(@Param("district") District district,
                              @Param("groups") Collection<BloodGroup> groups,
                              @Param("cutoff") LocalDate cutoff);
+
+    @Query("SELECT d FROM Donor d WHERE d.available = true " +
+           "AND d.bloodGroup IN :groups " +
+           "AND (d.lastDonationDate IS NULL OR d.lastDonationDate <= :cutoff)")
+    List<Donor> findEligibleAllDistricts(@Param("groups") Collection<BloodGroup> groups,
+                                         @Param("cutoff") LocalDate cutoff);
 }

@@ -51,15 +51,16 @@ public class RequestService {
         return request;
     }
 
-    /** Open requests in the donor's district, optionally including incompatible blood groups. */
+    /** Open requests for the donor, optionally including incompatible groups and other districts. */
     @Transactional(readOnly = true)
-    public List<BloodRequest> openRequestsFor(Donor donor, boolean includeIncompatible) {
-        List<BloodRequest> inDistrict = requests.findByDistrictAndStatusOrderByNeededByAsc(
-                donor.getDistrict(), RequestStatus.OPEN);
+    public List<BloodRequest> openRequestsFor(Donor donor, boolean includeIncompatible, boolean includeOtherDistricts) {
+        List<BloodRequest> list = includeOtherDistricts
+                ? requests.findByStatusOrderByNeededByAsc(RequestStatus.OPEN)
+                : requests.findByDistrictAndStatusOrderByNeededByAsc(donor.getDistrict(), RequestStatus.OPEN);
         if (includeIncompatible) {
-            return inDistrict;
+            return list;
         }
-        return inDistrict.stream()
+        return list.stream()
                 .filter(r -> BloodCompatibility.canDonate(donor.getBloodGroup(), r.getBloodGroup()))
                 .toList();
     }
