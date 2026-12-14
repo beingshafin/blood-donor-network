@@ -82,9 +82,6 @@ public class RequestService {
         if (!BloodCompatibility.canDonate(donor.getBloodGroup(), request.getBloodGroup())) {
             throw new NotEligibleException("Your blood group is not compatible with this request.");
         }
-        if (donor.getDistrict() != request.getDistrict()) {
-            throw new NotEligibleException("This request is in a different district.");
-        }
         if (!donor.isEligibleNow()) {
             throw new NotEligibleException(donor.isAvailable()
                     ? "You must wait " + donor.daysUntilEligible() + " more day(s) before donating again."

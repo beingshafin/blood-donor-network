@@ -101,7 +101,8 @@ public class DonorController {
         DonorProfileForm form = new DonorProfileForm();
         form.setName(donor.getName()); form.setPhone(donor.getPhone());
         form.setBloodGroup(donor.getBloodGroup()); form.setDistrict(donor.getDistrict());
-        form.setArea(donor.getArea()); form.setLastDonationDate(donor.getLastDonationDate());
+        form.setArea(donor.getArea()); form.setGender(donor.getGender());
+        form.setLastDonationDate(donor.getLastDonationDate());
         form.setAvailable(donor.isAvailable());
         model.addAttribute("form", form);
         model.addAttribute("bloodGroups", BloodGroup.values());
@@ -123,7 +124,8 @@ public class DonorController {
         Donor donor = currentUser.currentDonor(auth);
         donor.setName(form.getName()); donor.setPhone(form.getPhone());
         donor.setBloodGroup(form.getBloodGroup()); donor.setDistrict(form.getDistrict());
-        donor.setArea(form.getArea()); donor.setLastDonationDate(form.getLastDonationDate());
+        donor.setArea(form.getArea()); donor.setGender(form.getGender());
+        donor.setLastDonationDate(form.getLastDonationDate());
         donor.setAvailable(form.isAvailable());
         donors.save(donor);
         flash.addFlashAttribute("success", "Profile updated.");

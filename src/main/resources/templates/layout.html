@@ -60,9 +60,6 @@
                 <li th:if="${currentRole == 'DONOR'}">
                     <a class="nav-link" th:href="@{/donor/history}">My Donations</a>
                 </li>
-                <li th:if="${currentRole == 'DONOR'}">
-                    <a class="nav-link" th:href="@{/donor/profile}">Profile</a>
-                </li>
 
                 <li th:if="${currentRole == 'HOSPITAL'}">
                     <a class="nav-link" th:href="@{/hospital/dashboard}">Dashboard</a>
@@ -82,25 +79,52 @@
                 </li>
             </ul>
 
-            <div class="nav-user" th:if="${currentEmail != null}">
-                <span class="nav-email" th:text="${currentEmail}"></span>
-                <form th:action="@{/logout}" method="post">
-                    <button class="btn btn-secondary btn-sm" type="submit">Sign out</button>
-                </form>
-            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
 
-            <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
+                <div class="avatar-menu" th:if="${currentEmail != null}">
+                    <button class="avatar-btn" type="button" id="avatarToggle" aria-expanded="false" aria-haspopup="true" th:text="${currentInitials}">
+                        U
+                    </button>
+                    <div class="avatar-dropdown" id="avatarDropdown" role="menu">
+                        <div class="avatar-dropdown-header">
+                            <div class="avatar-dropdown-name" th:text="${currentName}">User</div>
+                            <div class="avatar-dropdown-email" th:text="${currentEmail}">user@example.com</div>
+                        </div>
+                        <div class="avatar-dropdown-items">
+                            <a th:if="${currentRole == 'DONOR'}" class="avatar-dropdown-item" th:href="@{/donor/profile}" role="menuitem">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>Profile</span>
+                            </a>
+                            <a th:if="${currentRole == 'HOSPITAL'}" class="avatar-dropdown-item" th:href="@{/hospital/dashboard}" role="menuitem">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                <span>Dashboard</span>
+                            </a>
+                            <a th:if="${currentRole == 'ADMIN'}" class="avatar-dropdown-item" th:href="@{/admin/dashboard}" role="menuitem">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                <span>Dashboard</span>
+                            </a>
+                            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                                <button class="avatar-dropdown-item avatar-dropdown-logout" type="submit" role="menuitem">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                    <span>Sign out</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </nav>
     </div>
 </header>
@@ -153,6 +177,22 @@
                     localStorage.setItem('bdn-theme', 'dark');
                 }
                 syncIcons();
+            });
+        }
+
+        var avatarBtn = document.getElementById('avatarToggle');
+        var avatarMenu = document.getElementById('avatarDropdown');
+        if (avatarBtn && avatarMenu) {
+            avatarBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var open = avatarMenu.classList.toggle('is-open');
+                avatarBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            document.addEventListener('click', function (e) {
+                if (!avatarMenu.contains(e.target) && e.target !== avatarBtn) {
+                    avatarMenu.classList.remove('is-open');
+                    avatarBtn.setAttribute('aria-expanded', 'false');
+                }
             });
         }
     })();

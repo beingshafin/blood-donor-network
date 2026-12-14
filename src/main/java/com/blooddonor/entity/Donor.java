@@ -24,6 +24,9 @@ public class Donor extends User {
     @Column(length = 100)
     private String area;
 
+    @Column(length = 10)
+    private String gender;
+
     /** Null means "never donated" - such a donor is always eligible. */
     private LocalDate lastDonationDate;
 
@@ -58,6 +61,8 @@ public class Donor extends User {
     public District getDistrict() { return district; }
     public void setDistrict(District district) { this.district = district; }
     public String getArea() { return area; }
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
     public void setArea(String area) { this.area = area; }
     public LocalDate getLastDonationDate() { return lastDonationDate; }
     public void setLastDonationDate(LocalDate lastDonationDate) { this.lastDonationDate = lastDonationDate; }

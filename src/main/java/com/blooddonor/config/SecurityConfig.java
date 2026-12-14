@@ -23,7 +23,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http, UserRepository users) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/register/**", "/css/**", "/error").permitAll()
+                .requestMatchers("/", "/login", "/register/**", "/css/**", "/error", "/favicon.ico").permitAll()
                 .requestMatchers("/donor/**").hasRole("DONOR")
                 .requestMatchers("/hospital/**").hasRole("HOSPITAL")
                 .requestMatchers("/admin/**").hasRole("ADMIN")

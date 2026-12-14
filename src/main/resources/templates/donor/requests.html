@@ -20,12 +20,12 @@
                 <label class="form-check" style="margin-bottom: 0;">
                     <input type="checkbox" class="form-check-input" name="showIncompatible" value="true"
                            th:checked="${showIncompatible}" onchange="this.form.submit()">
-                    <span class="form-check-label">Show incompatible requests</span>
+                    <span class="form-check-label">Incompatible</span>
                 </label>
                 <label class="form-check" style="margin-bottom: 0;">
                     <input type="checkbox" class="form-check-input" name="showOtherDistricts" value="true"
                            th:checked="${showOtherDistricts}" onchange="this.form.submit()">
-                    <span class="form-check-label">Show requests from other districts</span>
+                    <span class="form-check-label">Other districts</span>
                 </label>
             </form>
             <a class="btn btn-secondary" th:href="@{/donor/dashboard}">Back to dashboard</a>
